@@ -1,0 +1,1 @@
+# kubernetes-7-my-netology-hw
