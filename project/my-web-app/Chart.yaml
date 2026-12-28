@@ -1,0 +1,6 @@
+apiVersion: v2
+name: my-web-app
+description: Helm chart with two separate deployments and eternal hostPort
+type: application
+version: 0.1.0
+appVersion: "1.0"

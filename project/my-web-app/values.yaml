@@ -1,0 +1,16 @@
+versionLabel: "v1"
+
+frontend:
+  replicas: 1
+  image:
+    repository: nginx
+    tag: "1.25-alpine"
+  port: 9101
+
+backend:
+  replicas: 1
+  image:
+    repository: wbitt/network-multitool
+    tag: "latest"
+  httpPort: 11101
+  httpsPort: 11201

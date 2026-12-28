@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend
+  labels:
+    app: backend
+    release: {{ .Release.Name }}
+    version: {{ .Values.versionLabel }}
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  selector:
+    matchLabels:
+      app: backend
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: backend
+        release: {{ .Release.Name }}
+        version: {{ .Values.versionLabel }}
+    spec:
+      containers:
+      - name: backend
+        image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+        env:
+        - name: HTTP_PORT
+          value: "{{ .Values.backend.httpPort }}"
+        - name: HTTPS_PORT
+          value: "{{ .Values.backend.httpsPort }}"
+        ports:
+        - name: http-back
+          containerPort: {{ .Values.backend.httpPort }}
+          hostPort: {{ .Values.backend.httpPort }}
+          protocol: TCP
+        - name: https-back
+          containerPort: {{ .Values.backend.httpsPort }}
+          hostPort: {{ .Values.backend.httpsPort }}
+          protocol: TCP
