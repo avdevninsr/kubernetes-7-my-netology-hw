@@ -16,7 +16,7 @@ traefik                 ingress                 1               2026-11-07 16:55
 tankist@ubuntu:~/tankist-kubernetes/tankist-kubernetes-hw-7/my-web-app$ nano Chart.yaml
 tankist@ubuntu:~/tankist-kubernetes/tankist-kubernetes-hw-7/my-web-app$ nano values.yaml
 ```
-Далее создаём шаблоны [frontend](project/my-web-app/templates/frontend-deployment.yaml) [backend](project/my-web-app/templates/backend-deployment.yaml):
+Далее создаём шаблоны [frontend](project/my-web-app/templates/frontend-deployment.yaml) и [backend](project/my-web-app/templates/backend-deployment.yaml):
 ```
 tankist@ubuntu:~/tankist-kubernetes/tankist-kubernetes-hw-7/my-web-app/templates$ nano frontend-deployment.yaml
 tankist@ubuntu:~/tankist-kubernetes/tankist-kubernetes-hw-7/my-web-app/templates$ nano backend-deployment.yaml
